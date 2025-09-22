@@ -9,7 +9,7 @@ const VoiceChat = () => {
 
   useEffect(() => {
     console.log('Setting up WebSocket');
-    socketRef.current = new WebSocket('ws://localhost:5000/audio');
+    socketRef.current = new WebSocket('wss://https://edera.onrender.com/audio');
 
     socketRef.current.onopen = () => {
       console.log('WebSocket connected successfully');
@@ -105,9 +105,10 @@ const VoiceChat = () => {
           Stop & Transcribe
         </button>
       </div>
-      {transcription && (
+      {(transcription || translatedText) && (
         <p className="text-lg text-gray-800 max-w-md text-center">
-          Transcription: {transcription}
+          Transcription: {transcription}<br />
+          Translated: {translatedText}
         </p>
       )}
     </div>
