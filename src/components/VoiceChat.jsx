@@ -9,7 +9,7 @@ const VoiceChat = () => {
 
   useEffect(() => {
     console.log('Setting up WebSocket');
-    socketRef.current = new WebSocket('wss://https://edera.onrender.com/audio');
+    socketRef.current = new WebSocket('wss://https://edera.onrender.com');
 
     socketRef.current.onopen = () => {
       console.log('WebSocket connected successfully');
